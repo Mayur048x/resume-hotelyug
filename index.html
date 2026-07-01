@@ -1,0 +1,626 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .resume-wrap {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0a0a;
+    color: #e8e4dd;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+  }
+
+  .resume-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    padding: 2.5rem 2.5rem 2rem;
+    border-bottom: 0.5px solid #2a2a2a;
+    align-items: start;
+  }
+
+  .name-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .profile-photo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #333;
+    flex-shrink: 0;
+  }
+
+  .name-main {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 0 0 2px;
+    color: #f0ece4;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  .name-title {
+    font-size: 12px;
+    color: #888;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .tagline {
+    font-size: 13.5px;
+    color: #999;
+    max-width: 480px;
+    line-height: 1.65;
+    margin: 0 0 1.25rem;
+  }
+
+  .social-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 0.5px solid #2e2e2e;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #bbb;
+    text-decoration: none;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s;
+    background: #111;
+  }
+
+  .social-link:hover {
+    border-color: #555;
+    color: #eee;
+  }
+
+  .social-link svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .avail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #5a9e6f;
+    border: 0.5px solid #2a4a35;
+    background: #0f1f16;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 4px;
+  }
+
+  .avail-dot {
+    width: 5px;
+    height: 5px;
+    background: #4caf70;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #f0ece4;
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .resume-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    min-height: calc(100vh - 200px);
+  }
+
+  .main-col {
+    padding: 2rem 2.5rem;
+    border-right: 0.5px solid #1e1e1e;
+  }
+
+  .side-col {
+    padding: 2rem 1.75rem;
+  }
+
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #555;
+    margin: 0 0 1.25rem;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid #1e1e1e;
+  }
+
+  .about-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #aaa;
+    margin: 0;
+  }
+
+  .about-text em {
+    color: #d4c9b5;
+    font-style: normal;
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+  }
+
+  .project-card {
+    border: 0.5px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    background: #0d0d0d;
+    transition: border-color 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: #333;
+  }
+
+  .project-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6a9e78;
+    background: #0f1f16;
+    border: 0.5px solid #1e3d28;
+    padding: 2px 7px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: #e8e4dd;
+    margin: 0 0 6px;
+    font-weight: 400;
+  }
+
+  .project-desc {
+    font-size: 12.5px;
+    color: #777;
+    line-height: 1.65;
+    margin: 0 0 10px;
+  }
+
+  .project-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pill {
+    font-size: 10px;
+    color: #666;
+    border: 0.5px solid #252525;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #111;
+  }
+
+  .skill-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .skill-group-name {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    color: #999;
+    border: 0.5px solid #222;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #111;
+  }
+
+  .edu-item {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid #1a1a1a;
+  }
+
+  .edu-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .edu-degree {
+    font-size: 13px;
+    color: #d4c9b5;
+    font-weight: 500;
+    margin: 0 0 2px;
+  }
+
+  .edu-school {
+    font-size: 11px;
+    color: #666;
+    margin: 0 0 2px;
+  }
+
+  .edu-year {
+    font-size: 10px;
+    color: #444;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #888;
+    text-decoration: none;
+  }
+
+  a.contact-row:hover {
+    color: #bbb;
+  }
+
+  .contact-row svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #555;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+
+  .exp-item {
+    margin-bottom: 1.25rem;
+  }
+
+  .exp-role {
+    font-size: 13px;
+    color: #d4c9b5;
+    font-weight: 500;
+    margin: 0 0 2px;
+  }
+
+  .exp-company {
+    font-size: 11px;
+    color: #777;
+    margin: 0 0 2px;
+  }
+
+  .exp-date {
+    font-size: 10px;
+    color: #444;
+    margin: 0 0 8px;
+  }
+
+  .exp-list {
+    margin: 0;
+    padding: 0 0 0 14px;
+    font-size: 11.5px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .resume-footer {
+    padding: 1rem 2.5rem;
+    border-top: 0.5px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  .footer-link {
+    font-size: 11px;
+    color: #555;
+    text-decoration: none;
+  }
+</style>
+
+<div class="resume-wrap">
+
+  <div class="resume-header">
+    <div class="header-left">
+      <div class="name-block">
+        <img class="profile-photo" src="https://mayur-ramchandani.vercel.app/images/mayur-profile.jpg" alt="Mayur Ramchandani" />
+        <div class="name-text">
+          <h1 class="name-main">Mayur Ramchandani</h1>
+          <p class="name-title">AI GROWTH SYSTEMS BUILDER</p>
+        </div>
+      </div>
+      <p class="tagline">
+        Building intelligent lead qualification, personalized outreach, and marketing automation systems that turn chaotic growth processes into structured, high-conversion execution. 
+        Observation-driven. Systems-obsessed.
+      </p>
+      <div class="social-row">
+        <a class="social-link" href="mailto:itzmemayur04@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          itzmemayur04@gmail.com
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/mayur-ramchandani-571bb3307/" target="_blank">LinkedIn</a>
+        <a class="social-link" href="https://github.com/Mayur048x" target="_blank">GitHub</a>
+        <a class="social-link" href="https://mayur-ramchandani.vercel.app/" target="_blank">Portfolio</a>
+        <a class="social-link" href="https://wa.me/919588651689" target="_blank">WhatsApp</a>
+        <span class="avail-badge"><span class="avail-dot"></span>Open to opportunities</span>
+      </div>
+    </div>
+
+    <div class="header-stats">
+      <div class="stat-item">
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Years Building</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Systems Shipped</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">13</span>
+        <span class="stat-label">n8n Workflows</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-body">
+    <div class="main-col">
+
+      <div class="section">
+        <p class="section-label">About</p>
+        <p class="about-text">
+          I build <em>AI-powered marketing systems</em> that transform raw leads into qualified opportunities through intelligent qualification, deep personalization, and automated execution.
+          <br><br>
+          My work lives at the intersection of marketing operations, lead intelligence, workflow orchestration, and AI. I design systems that reduce manual research, improve first-touch relevance, and create better alignment between marketing and sales.
+          <br><br>
+          I don’t just experiment with AI — I observe real friction in customer journeys and build practical, production-ready systems that deliver measurable business impact. Strong believer that the next edge in performance marketing will come from intelligent systems layered on top of creative excellence.
+        </p>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Featured Projects</p>
+
+        <!-- New Project - Placed First -->
+        <div class="project-card">
+          <span class="project-tag">Lead Intelligence</span>
+          <h3 class="project-name">AI-Powered Lead Qualification & Personalized Outreach System</h3>
+          <p class="project-desc">
+            While exploring DigiChefs’ website, I noticed that after form submission, leads received a generic “someone will reach out” message. This inspired me to build a complete AI system that automatically qualifies leads and delivers personalized, context-rich outreach.
+            <br><br>
+            The workflow captures lead data, stores it, triggers via webhook, analyzes the lead’s website, industry, digital maturity and challenges using AI, generates a detailed lead profile, crafts highly relevant outreach messages, and delivers actionable insights to the sales team before the first conversation.
+            <br><br>
+            This project reflects my core approach: observe real friction in marketing processes, then build intelligent systems that improve efficiency, personalization, and conversion rates.
+          </p>
+          <div class="project-pills">
+            <span class="pill">n8n</span>
+            <span class="pill">AI Agents</span>
+            <span class="pill">Web Scraping & Enrichment</span>
+            <span class="pill">Personalization Engine</span>
+            <span class="pill">Supabase</span>
+            <span class="pill">OpenAI</span>
+            <span class="pill">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Core Product</span>
+          <h3 class="project-name">WhatsApp AI Project Management System</h3>
+          <p class="project-desc">
+            A complete WhatsApp-native execution system that converts unstructured messages into structured tasks with auto-assignment, dependency tracking, approval flows, manager dashboards, and file submissions.
+          </p>
+          <div class="project-pills">
+            <span class="pill">n8n</span>
+            <span class="pill">Supabase</span>
+            <span class="pill">Twilio</span>
+            <span class="pill">WhatsApp API</span>
+            <span class="pill">Next.js</span>
+            <span class="pill">OpenAI</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">Intelligence</span>
+          <h3 class="project-name">AI Operational Intelligence Workflow</h3>
+          <p class="project-desc">
+            Designed advanced operational intelligence systems for signal detection, multi-source enrichment, pain-point inference, adaptive sequencing, and closed-loop learning — directly applicable to marketing performance analysis.
+          </p>
+          <div class="project-pills">
+            <span class="pill">RAG</span>
+            <span class="pill">Vector DBs</span>
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">Multi-Agent Systems</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section">
+        <p class="section-label">Why Hotelyug?</p>
+        <div class="project-card">
+          <p class="project-desc" style="color:#ddd; line-height:1.7;">
+      What attracted me to Hotelyug is that you're solving a real revenue problem for hotels rather than 
+      building another generic software product.
+      <br><br>
+      Your focus on increasing direct bookings through Digital Twin technology is interesting because it
+       combines customer experience with measurable business outcomes. Instead of competing only on 
+       features, you're helping hotels increase conversions and reduce OTA dependency, which is a meaningful
+        value proposition.
+       <br><br>
+       I also enjoy working in startups where products are still evolving and everyone contributes beyond their job title. 
+       Since Hotelyug is building an innovative product in the hospitality-tech space, I believe it's the 
+       kind of environment where I can contribute while learning directly from experienced founders and the team.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Why I Believe I’m A Strong Fit</p>
+        <div class="project-card">
+          <p class="project-desc" style="color:#ddd; line-height:1.7;">
+       I'm someone who enjoys solving business problems with technology. Over the past year, I've built 
+       AI automation workflows, lead generation systems, and growth projects using tools like 
+       n8n, Clay, and LLMs instead of only learning the theory.
+       <br><br>
+      What I bring is a mix of technical curiosity and business thinking. I can understand customer problems,
+       research markets, execute outreach, and identify opportunities to improve processes through automation.
+       <br><br>
+       I'm also comfortable in startup environments where people are expected to take ownership rather than 
+       wait for instructions. I learn quickly, adapt fast, and I'm motivated by building things that create
+       measurable business impact.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Experience</p>
+        <div class="exp-item">
+          <p class="exp-role">Independent AI Systems Builder</p>
+          <p class="exp-company">Self-directed · Remote</p>
+          <p class="exp-date">2024 – Present</p>
+          <ul class="exp-list">
+            <li>Built AI-powered lead qualification & personalized outreach system inspired by real agency friction points</li>
+            <li>Developed a complete WhatsApp-native project management system with 13 n8n workflows</li>
+            <li>Designed operational intelligence and RAG pipelines for adaptive decision-making</li>
+            <li>Actively publishing systems-thinking content on AI in marketing operations</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <p class="exp-role">Insurance Entrepreneur</p>
+          <p class="exp-company">Universal Sompo General Insurance</p>
+          <p class="exp-date">~2 Years</p>
+          <ul class="exp-list">
+            <li>Built agent relationships, conducted outreach, and drove partnership-led business growth</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="side-col">
+
+      <div class="section">
+        <p class="section-label">Skills</p>
+        <div class="skill-group">
+          <p class="skill-group-name">Marketing AI & Automation</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Lead Qualification</span>
+            <span class="skill-tag">Personalized Outreach</span>
+            <span class="skill-tag">Marketing Automation</span>
+            <span class="skill-tag">Growth Systems</span>
+            <span class="skill-tag">RAG Systems</span>
+            <span class="skill-tag">AI Workflow Orchestration</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-name">Technical</p>
+          <div class="skill-tags">
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">Webhooks & APIs</span>
+            <span class="skill-tag">Data Enrichment</span>
+            <span class="skill-tag">Prompt Engineering</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">OpenAI & Claude</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Education</p>
+        <div class="edu-item">
+          <p class="edu-degree">BCA (Ongoing)</p>
+          <p class="edu-school">Manipal University (Online)</p>
+          <p class="edu-year">2026 – Present</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">HSC — Commerce</p>
+          <p class="edu-school">R.K. Talreja College</p>
+          <p class="edu-year">2024 – 2026 · 64%</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-degree">SSC</p>
+          <p class="edu-school">Welfare High School</p>
+          <p class="edu-year">2024 · 66%</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Contact</p>
+        <a class="contact-row" href="mailto:itzmemayur04@gmail.com">itzmemayur04@gmail.com</a>
+        <a class="contact-row" href="https://wa.me/919588651689">+91 95886 51689</a>
+        <a class="contact-row" href="https://www.linkedin.com/in/mayur-ramchandani-571bb3307/">LinkedIn</a>
+        <a class="contact-row" href="https://github.com/Mayur048x">GitHub — Mayur048x</a>
+        <a class="contact-row" href="https://mayur-ramchandani.vercel.app/">Portfolio</a>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Location</p>
+        <p style="font-size:12px; color:#666; margin:0;">Ulhasnagar, Maharashtra, India</p>
+        <p style="font-size:11px; color:#444; margin:4px 0 0;">Mumbai Metropolitan Region</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="resume-footer">
+    <span class="footer-name">MAYUR RAMCHANDANI · 2026</span>
+    <a class="footer-link" href="https://mayur-ramchandani.vercel.app/" target="_blank">mayur-ramchandani.vercel.app ↗</a>
+  </div>
+
+</div>
